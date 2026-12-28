@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pinshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app/style.css">
+</head>
+<body data-page="home">
+
+  <div id="splash">
+    <video id="splash-video" src="/app/splash.mp4" autoplay muted playsinline></video>
+  </div>
+
+  <header>
+    <button class="logo" data-page="home">pinshop</button>
+    <nav>
+      <button data-page="begin">Begin</button>
+      <button data-page="about">About</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>PINSHOP</h1>
+        <p>from saved pins to your wardrobe</p>
+      </div>
+    </section>
+
+    <section id="begin" class="page">
+      <p class="eyebrow">Your Pinterest board link</p>
+      <p class="tagline">from a little inspiration to your next favourite look</p>
+      <form id="board-form">
+        <input type="url" placeholder="Paste your board link here..." required>
+        <button type="submit">Find</button>
+      </form>
+      <p class="note">Pinterest connection is coming soon. For now, Find shows a sample board.</p>
+    </section>
+
+    <section id="results" class="page">
+      <div class="board-head">
+        <h2>Your shopping board</h2>
+        <div>
+          <span id="count"></span>
+          <button data-page="begin">New board</button>
+        </div>
+      </div>
+      <div id="grid"></div>
+      <div id="detail" hidden>
+        <button id="back">&larr; Back to all pins</button>
+        <img id="detail-image" alt="Selected pin">
+        <div id="items"></div>
+      </div>
+    </section>
+
+    <section id="about" class="page">
+      <h2>A little story.</h2>
+      <p>Like you all lovies, I love shopping and I love Pinterest way more for all of my inspiration for the looks, outfit, hair and makeup. This project idea came into my head when I was scrolling and saving pins to my board which had the clothes, accessories and aesthetics I wanted to recreate but when I finally went shop, going from one store to another and met with nothing but disappointment when I couldn't find the similar pieces that I wanted. This idea came in my head which will help to bridge the gap between inspiration and reality. Through meticulous planning, plenty of experimentation and a pragmatic approach to building this via vibe coding this came to life. All it takes is for you to just copy paste your Pinterest board link and our software goes through all of your saved pins and gives your own personalised shopping experience.</p>
+      <p class="soon">Pinterest board connection is coming soon.</p><a href="https://github.com/manasisharma656" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:manasisharma6506@gmail.com">Mail us &lt;3</a>
+      <div class="links">
+      </div>
+    </section>
+  </main>
+
+  <script src="/app/app.js"></script>
+</body>
+</html>

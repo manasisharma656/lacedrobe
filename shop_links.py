@@ -33,9 +33,6 @@ SHOPS = [
     ("Flipkart",        "https://www.flipkart.com/search?q={q}"),
 ]
 
-# "Find visually similar" for the whole pin, using Google Lens.
-# Only works when the image is a public link (pin images on i.pinimg.com are).
-LENS_TEMPLATE = "https://lens.google.com/uploadbyurl?url={url}"
 
 
 def build_shop_links(description: str) -> list[dict]:
@@ -48,9 +45,3 @@ def build_shop_links(description: str) -> list[dict]:
         for name, template in SHOPS
     ]
 
-
-def build_lens_link(image_url: str | None) -> str | None:
-    """Google Lens link for a public image, or None for uploaded images."""
-    if not image_url or not image_url.startswith("http"):
-        return None
-    return LENS_TEMPLATE.format(url=urllib.parse.quote(image_url, safe=""))
