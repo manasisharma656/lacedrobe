@@ -33,12 +33,15 @@ import hashlib
 import os
 import time
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
+from PIL import Image, UnidentifiedImageError
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from shop_links import build_lens_link, build_shop_links
 from vision import analyze_image
+from matcher import DATA, match_outfit
 
 # ---------------------------------------------------------------------------
 # Limits (change these numbers to suit your free plan)
@@ -177,3 +180,14 @@ def analyze_pins(request: PinsRequest):
         "items_found": sum(len(r["items"]) for r in results),
         "pins": results,
     }
+
+app.mount("/images", StaticFiles(directory=DATA / "images"), name="images")
+
+
+@app.post("/match-outfit")
+def match_outfit_endpoint(file: UploadFile = File(...)):
+    try:
+        photo = Image.open(file.file).convert("RGB")
+    except UnidentifiedImageError:
+        raise HTTPException(status_code=400, detail="That file is not a JPG or PNG picture.")
+    return {"items": match_outfit(photo)}

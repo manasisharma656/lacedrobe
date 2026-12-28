@@ -3,3 +3,10 @@ uvicorn
 pydantic
 openai
 requests
+python-multipart
+numpy
+pandas
+pillow
+torch
+transformers
+open_clip_torch
