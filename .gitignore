@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+GoogleScraperProfile_*/
+*.lock
+debug_captures/
+search_log.csv
+.DS_Store
+.vscode/
+*.mp4
