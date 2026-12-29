@@ -6,6 +6,7 @@ const count = document.getElementById("count");
 let pins = [];
 let currentPin = null;
 let latestRun = 0;
+let gender = "Women";
 
 function el(tag, className, text) {
   const element = document.createElement(tag);
@@ -44,6 +45,7 @@ document.getElementById("board-form").onsubmit = (event) => {
 
 async function loadBoard() {
   const thisRun = ++latestRun;
+  gender = document.querySelector("input[name=gender]:checked").value;
   show("results");
   closePin();
   grid.replaceChildren();
@@ -89,6 +91,7 @@ async function evaluate(pin) {
     const picture = await (await fetch(pin.url)).blob();
     const form = new FormData();
     form.append("file", picture, "pin.jpg");
+    form.append("gender", gender);
     const response = await fetch("/match-outfit", { method: "POST", body: form });
     if (!response.ok) throw new Error();
     pin.items = (await response.json()).items;
@@ -152,7 +155,8 @@ function renderItems(pin) {
     }
 
     
+    const label = el("span", "pill", item.item.split(",")[0]);
+    block.append(label, el("p", "closest", "Closest we have"), row, shops);
     itemsBox.append(block);
-  }const label = el("span", "pill", item.item.split(",")[0]);
-  block.append(label, el("p", "closest", "Closest we have"), row, shops);
+  }
 }

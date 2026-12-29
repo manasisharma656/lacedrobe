@@ -139,3 +139,10 @@ nav button, .links a, .board-head button, #count {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
 }
+
+/* women / men switch */
+.gender { display: flex; gap: 10px; margin-top: 18px; }
+.gender input { position: absolute; opacity: 0; }
+.gender span { display: block; border: 1px solid var(--line); border-radius: 30px; padding: 8px 22px; cursor: pointer; font-style: italic; }
+.gender input:checked + span { background: var(--pink); color: var(--maroon); }
+.gender input:focus-visible + span { border-color: #fff; }

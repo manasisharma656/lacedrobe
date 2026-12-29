@@ -1,10 +1,11 @@
 """Pinshop server: takes an outfit picture and returns look-alike products and shop links."""
 
 import io
+from typing import Literal
 import logging
 import os
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps
 
@@ -34,13 +35,13 @@ def health_check():
 
 
 @app.post("/match-outfit")
-def match_outfit_endpoint(file: UploadFile = File(...)):
+def match_outfit_endpoint(file: UploadFile = File(...), gender: Literal["Women", "Men"] = Form("Women")):
     data = file.file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="Please use a picture under 8 MB.")
     photo = read_photo(data)
     try:
-        return {"items": match_outfit(photo)}
+         return {"items": match_outfit(photo, gender)}
     except Exception:
         log.exception("Matching failed")
         raise HTTPException(status_code=500, detail="Something went wrong while reading the picture.")
