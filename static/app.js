@@ -151,7 +151,8 @@ function renderItems(pin) {
       shops.append(anchor);
     }
 
-    block.append(el("span", "pill", item.item.split(",")[0]), row, shops);
+    
     itemsBox.append(block);
-  }
+  }const label = el("span", "pill", item.item.split(",")[0]);
+  block.append(label, el("p", "closest", "Closest we have"), row, shops);
 }
