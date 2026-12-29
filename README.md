@@ -1,8 +1,8 @@
-# Pinshop (in progress)
+# Lacedrobe (in progress)
 
 *From saved pins to your wardrobe.*
 
-Pinshop finds the clothes and accessories in an outfit picture, shows look-alike products and gives shopping search links.
+Lacedrobe finds the clothes and accessories in an outfit picture, shows look-alike products and gives shopping search links.
 
 ## How it works
 
@@ -79,17 +79,17 @@ The AI models download automatically the first time.
 
 Last updated: 29 December 2026
 
-Pinshop is a personal, non-commercial learning project. It runs on the developer's own computer and is currently used only by the developer. It is not affiliated with or endorsed by Pinterest.
+Lacedrobe is a personal, non-commercial learning project. It runs on the developer's own computer and is currently used only by the developer. It is not affiliated with or endorsed by Pinterest.
 
-**What it will access.** When the Pinterest connection is added, Pinshop will ask for read-only access to your boards and Pins, only to show the Pins on the board you choose and find similar products. It will not create, edit or delete anything, and it will never see your Pinterest password.
+**What it will access.** When the Pinterest connection is added, Lacedrobe will ask for read-only access to your boards and Pins, only to show the Pins on the board you choose and find similar products. It will not create, edit or delete anything, and it will never see your Pinterest password.
 
 **How it is used.** Pictures are analysed by AI models on the same computer. They are not sent to an outside AI service and are not used to train any model.
 
-**What is stored.** Pinshop keeps no database of your boards, Pins or pictures. Information is held only while it is being processed. The Pinterest access token is kept only while the app is running.
+**What is stored.** Lacedrobe keeps no database of your boards, Pins or pictures. Information is held only while it is being processed. The Pinterest access token is kept only while the app is running.
 
-**Sharing.** Pinshop does not sell or share your Pinterest information, and has no advertising, analytics or tracking cookies. If you click a shop link, a short product description is sent to that shop as a search. The website loads fonts from Google Fonts, so Google receives your IP address.
+**Sharing.** Lacedrobe does not sell or share your Pinterest information, and has no advertising, analytics or tracking cookies. If you click a shop link, a short product description is sent to that shop as a search. The website loads fonts from Google Fonts, so Google receives your IP address.
 
-**Removing access.** You can remove Pinshop's access at any time in your Pinterest settings. Closing the app clears what it was holding.
+**Removing access.** You can remove Lacedrobe's access at any time in your Pinterest settings. Closing the app clears what it was holding.
 
 **Contact.** manasisharma6506@gmail.com
 

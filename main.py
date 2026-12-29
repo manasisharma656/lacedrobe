@@ -1,4 +1,4 @@
-"""Pinshop server: takes an outfit picture and returns look-alike products and shop links."""
+"""Lacedrobe server: takes an outfit picture and returns look-alike products and shop links."""
 
 import io
 from typing import Literal
@@ -16,7 +16,7 @@ MAX_PIXELS = 40_000_000
 STATIC = os.path.join(os.path.dirname(__file__), "static")
 
 log = logging.getLogger("uvicorn.error")
-app = FastAPI(title="Pinshop API", version="4.0")
+app = FastAPI(title="Lacedrobe API", version="4.0")
 
 
 def read_photo(data: bytes):
